@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHASE Ø — KOLLEKTIV · Techno Events in Österreich</title>
+<meta name="description" content="PHASE Ø ist ein Techno-Kollektiv aus Österreich. Underground Events, Tickets und Aftermovies. NEON ABYSS · DUALITY — Two Worlds. One Night.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{
+  --ink:#06060a;
+  --ink-2:#0c0c12;
+  --ink-3:#13131c;
+  --line:#23232f;
+  --paper:#f4f3f7;
+  --muted:#8a8a99;
+  --gold:#e6b34a;
+  --gold-deep:#b8862a;
+  --neon:#ff2e7e;
+  --neon-2:#c026d3;
+  --cyan:#29e3e3;
+  --r:14px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  line-height:1.55;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--neon);color:#fff}
+
+/* ---------- utility ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:'Space Mono',monospace}
+.eyebrow{
+  font-family:'Space Mono',monospace;
+  font-size:.72rem;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.display{
+  font-family:'Anton',sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  line-height:.92;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:.6em;
+  font-family:'Space Mono',monospace;
+  font-weight:700;
+  font-size:.8rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  padding:15px 26px;
+  border-radius:999px;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+}
+.btn-fill{background:var(--paper);color:#000}
+.btn-fill:hover{transform:translateY(-2px);box-shadow:0 14px 40px -12px rgba(255,255,255,.4)}
+.btn-ghost{border-color:var(--line);color:var(--paper)}
+.btn-ghost:hover{border-color:var(--paper);transform:translateY(-2px)}
+.btn-neon{background:var(--neon);color:#fff}
+.btn-neon:hover{transform:translateY(-2px);box-shadow:0 14px 44px -10px var(--neon)}
+.btn-gold{background:var(--gold);color:#000}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 44px -10px var(--gold)}
+
+.slash{color:var(--muted)}
+
+/* ---------- nav ---------- */
+header.nav{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 24px;
+  transition:background .3s ease, border-color .3s ease, padding .3s ease;
+  border-bottom:1px solid transparent;
+}
+header.nav.scrolled{
+  background:rgba(6,6,10,.82);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  padding:10px 24px;
+}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Anton',sans-serif;font-size:1.15rem;letter-spacing:.18em;text-transform:uppercase}
+.brand .o{
+  display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  border:2px solid var(--paper);position:relative;font-size:0;
+}
+.brand .o::after{content:"";position:absolute;width:140%;height:2px;background:var(--paper);transform:rotate(-45deg)}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a.lnk{
+  font-family:'Space Mono',monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  transition:color .2s ease;position:relative;
+}
+.nav-links a.lnk:hover{color:var(--paper)}
+.nav-links a.lnk::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--neon);transition:width .25s ease}
+.nav-links a.lnk:hover::after{width:100%}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{width:24px;height:2px;background:var(--paper);transition:.3s}
+.mobile-menu{
+  position:fixed;inset:0;z-index:55;background:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  transform:translateY(-100%);transition:transform .4s cubic-bezier(.7,0,.2,1);
+}
+.mobile-menu.open{transform:translateY(0)}
+.mobile-menu a{font-family:'Anton',sans-serif;font-size:2rem;text-transform:uppercase;letter-spacing:.04em;color:var(--paper);padding:10px}
+.mobile-menu a:nth-child(odd){color:var(--gold)}
+.mobile-menu a:nth-child(even){color:var(--neon)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:120px 24px 60px}
+.hero-glow{position:absolute;inset:0;z-index:0}
+.hero-glow .gold{position:absolute;top:30%;left:-10%;width:60vw;height:60vw;background:radial-gradient(circle,rgba(230,179,74,.22),transparent 60%);filter:blur(20px)}
+.hero-glow .neon{position:absolute;bottom:5%;right:-10%;width:62vw;height:62vw;background:radial-gradient(circle,rgba(255,46,126,.24),transparent 60%);filter:blur(20px)}
+.hero-grid{position:absolute;inset:0;z-index:0;opacity:.18;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 70% at 50% 45%,#000,transparent)}
+.hero-inner{position:relative;z-index:2}
+.portal{width:clamp(150px,26vw,260px);height:clamp(150px,26vw,260px);margin:0 auto 30px;position:relative;display:grid;place-items:center}
+.portal .ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(244,243,247,.85)}
+.portal .ring.r2{inset:14px;border-color:rgba(255,46,126,.5);animation:spin 18s linear infinite}
+.portal .ring.r3{inset:28px;border-color:rgba(230,179,74,.5);animation:spin 26s linear infinite reverse}
+.portal .slash-line{position:absolute;width:130%;height:3px;background:var(--paper);transform:rotate(-45deg);box-shadow:0 0 24px rgba(255,255,255,.6)}
+.portal .pulse{position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle,rgba(255,46,126,.5),transparent 70%);animation:pulse 3.4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(.85);opacity:.5}50%{transform:scale(1.15);opacity:1}}
+.hero h1{font-size:clamp(3.4rem,15vw,9.5rem);margin:0}
+.hero h1 .a{color:var(--gold)}
+.hero h1 .b{color:var(--neon)}
+.hero .tag{font-family:'Space Mono',monospace;letter-spacing:.34em;text-transform:uppercase;font-size:clamp(.7rem,2.4vw,.95rem);color:var(--paper);margin-top:18px}
+.hero .sub{color:var(--muted);max-width:480px;margin:18px auto 0;font-size:1rem}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+.scroll-cue::after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--muted),transparent);animation:drop 2s ease-in-out infinite}
+@keyframes drop{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+/* 3D canvas + texture layers */
+.hero-canvas{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block}
+.hero-scan{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.22) 2px 3px);
+  opacity:.55;mix-blend-mode:multiply}
+.hero-inner{position:relative;z-index:4}
+.scroll-cue{z-index:4}
+.hero-sys{position:absolute;top:96px;left:24px;z-index:4;
+  font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:9px}
+.hero-sys .rec{width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px var(--neon);animation:blink 1.4s steps(1) infinite}
+.grain{position:fixed;inset:0;z-index:300;pointer-events:none;opacity:.08;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(max-width:560px){.hero-sys{font-size:.55rem;letter-spacing:.16em;left:18px}}
+
+/* ---------- ticker ---------- */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--ink-2);padding:14px 0}
+.ticker-track{display:flex;gap:50px;white-space:nowrap;width:max-content;animation:scroll-x 28s linear infinite}
+.ticker-track span{font-family:'Anton',sans-serif;font-size:1.05rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ticker-track span b{color:var(--paper);font-weight:400}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes scroll-x{to{transform:translateX(-50%)}}
+
+/* ---------- section base ---------- */
+section{position:relative}
+.sec-pad{padding:110px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.sec-head h2{font-size:clamp(2.4rem,7vw,5rem)}
+.sec-head .idx{font-family:'Space Mono',monospace;color:var(--muted);font-size:.8rem;letter-spacing:.2em}
+
+/* ---------- countdown ---------- */
+.countdown-band{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cd-inner{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;padding:34px 0}
+.cd-label .eyebrow{margin-bottom:6px}
+.cd-label strong{font-family:'Anton',sans-serif;font-size:1.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--neon)}
+.cd-clock{display:flex;gap:14px}
+.cd-clock .unit{text-align:center;min-width:74px;background:var(--ink-3);border:1px solid var(--line);border-radius:12px;padding:14px 10px}
+.cd-clock .num{font-family:'Anton',sans-serif;font-size:2rem;line-height:1}
+.cd-clock .u{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+/* ---------- events ---------- */
+.events-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.ev{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--ink-2);min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;padding:34px;transition:transform .3s ease,border-color .3s ease}
+.ev:hover{transform:translateY(-6px)}
+.ev-bg{position:absolute;inset:0;z-index:0}
+.ev-grid-tex{position:absolute;inset:0;z-index:1;opacity:.14;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px}
+.ev-inner{position:relative;z-index:2}
+.ev .status{position:absolute;top:30px;left:30px;z-index:3;font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(6,6,10,.6)}
+.ev .status .dot{width:7px;height:7px;border-radius:50%;background:#39d98a;box-shadow:0 0 10px #39d98a;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.3}}
+.ev .meta{font-family:'Space Mono',monospace;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:flex;gap:14px;flex-wrap:wrap}
+.ev h3{font-size:clamp(2.6rem,7vw,4.4rem);margin-bottom:6px}
+.ev .ev-tag{font-family:'Space Mono',monospace;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;margin-bottom:18px}
+.ev .genres{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.ev .ev-cta{display:flex;gap:12px;flex-wrap:wrap}
+
+/* neon world */
+.ev.neon .ev-bg{background:radial-gradient(120% 90% at 80% 100%,rgba(255,46,126,.4),transparent 55%),radial-gradient(90% 80% at 10% 0%,rgba(192,38,211,.3),transparent 55%),linear-gradient(160deg,#180616,#06060a 70%)}
+.ev.neon{border-color:rgba(255,46,126,.3)}
+.ev.neon:hover{border-color:var(--neon)}
+.ev.neon h3{color:#fff;text-shadow:0 0 30px rgba(255,46,126,.6)}
+.ev.neon .ev-tag{color:var(--neon)}
+
+/* gold world */
+.ev.gold .ev-bg{background:radial-gradient(120% 90% at 20% 100%,rgba(230,179,74,.34),transparent 55%),radial-gradient(80% 70% at 90% 0%,rgba(184,134,42,.22),transparent 55%),linear-gradient(160deg,#15110a,#06060a 70%)}
+.ev.gold{border-color:rgba(230,179,74,.3)}
+.ev.gold:hover{border-color:var(--gold)}
+.ev.gold h3{color:#fff;text-shadow:0 0 30px rgba(230,179,74,.5)}
+.ev.gold .ev-tag{color:var(--gold)}
+.ev.gold .status .dot{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+
+/* ---------- lineup ---------- */
+.lineup-wrap{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lineup-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.artist{background:var(--ink);padding:30px 24px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s ease}
+.artist:hover{background:var(--ink-3)}
+.artist .no{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--muted);letter-spacing:.2em}
+.artist .nm{font-family:'Anton',sans-serif;font-size:1.7rem;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.artist.head .nm{color:var(--neon);text-shadow:0 0 24px rgba(255,46,126,.5)}
+.artist .role{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+
+/* ---------- kollektiv ---------- */
+.kol{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.kol h2{font-size:clamp(2.2rem,6vw,4rem);margin-bottom:22px}
+.kol p{color:#c9c9d4;margin-bottom:16px;font-size:1.05rem}
+.kol .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.kol .stats .st{border:1px solid var(--line);border-radius:12px;padding:20px}
+.kol .stats .st .v{font-family:'Anton',sans-serif;font-size:2.4rem;line-height:1}
+.kol .stats .st:nth-child(1) .v{color:var(--gold)}
+.kol .stats .st:nth-child(2) .v{color:var(--neon)}
+.kol .stats .st:nth-child(3) .v{color:var(--cyan)}
+.kol .stats .st .k{font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.kol-visual{aspect-ratio:4/5;border-radius:var(--r);border:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:center;background:linear-gradient(160deg,#120a14,#06060a)}
+.kol-visual .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(255,46,126,.3),transparent 55%),radial-gradient(circle at 50% 70%,rgba(230,179,74,.2),transparent 55%)}
+.kol-visual .big-o{position:relative;width:46%;aspect-ratio:1;border-radius:50%;border:3px solid var(--paper);display:grid;place-items:center}
+.kol-visual .big-o::after{content:"";position:absolute;width:130%;height:3px;background:var(--paper);transform:rotate(-45deg);box-shadow:0 0 30px rgba(255,255,255,.6)}
+.kol-visual canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2}
+
+/* ---------- gallery ---------- */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:12px}
+.cell{border-radius:12px;overflow:hidden;position:relative;border:1px solid var(--line);background:var(--ink-2)}
+.cell .ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.cell .ov .play{width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;backdrop-filter:blur(4px);transition:transform .3s ease,background .3s ease}
+.cell:hover .ov .play{transform:scale(1.12);background:rgba(255,255,255,.12)}
+.cell .ov .play::after{content:"";border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.cell .lab{position:absolute;left:14px;bottom:12px;font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;z-index:2}
+.cell.span2{grid-column:span 2;grid-row:span 2}
+.cell.g1{background:radial-gradient(110% 90% at 70% 90%,rgba(255,46,126,.45),transparent 55%),linear-gradient(150deg,#1a0716,#06060a)}
+.cell.g2{background:radial-gradient(110% 90% at 30% 10%,rgba(230,179,74,.4),transparent 55%),linear-gradient(150deg,#15110a,#06060a)}
+.cell.g3{background:radial-gradient(120% 90% at 50% 100%,rgba(41,227,227,.35),transparent 55%),linear-gradient(150deg,#08161a,#06060a)}
+.cell.g4{background:radial-gradient(110% 90% at 80% 20%,rgba(192,38,211,.4),transparent 55%),linear-gradient(150deg,#160a1c,#06060a)}
+.cell.g5{background:radial-gradient(120% 100% at 20% 80%,rgba(255,46,126,.35),transparent 55%),linear-gradient(150deg,#120712,#06060a)}
+
+/* ---------- newsletter ---------- */
+.news{background:linear-gradient(160deg,#100712,#06060a);border:1px solid var(--line);border-radius:var(--r);padding:60px;text-align:center;position:relative;overflow:hidden}
+.news .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(255,46,126,.25),transparent 55%)}
+.news-inner{position:relative;z-index:2}
+.news h2{font-size:clamp(2rem,6vw,3.6rem);margin-bottom:14px}
+.news p{color:var(--muted);max-width:440px;margin:0 auto 28px}
+.news-form{display:flex;gap:10px;max-width:460px;margin:0 auto;flex-wrap:wrap}
+.news-form input{flex:1;min-width:200px;background:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:15px 22px;color:var(--paper);font-family:'Space Mono',monospace;font-size:.85rem}
+.news-form input:focus{outline:none;border-color:var(--neon)}
+.news-note{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--cyan);margin-top:16px;min-height:1em}
+
+/* ---------- footer ---------- */
+footer.ft{border-top:1px solid var(--line);padding:70px 0 36px}
+.ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:50px}
+.ft-brand .brand{margin-bottom:18px}
+.ft-brand p{color:var(--muted);max-width:300px;font-size:.95rem}
+.ft-col h4{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.ft-col a{display:block;color:#c9c9d4;padding:6px 0;font-size:.95rem;transition:color .2s,padding-left .2s}
+.ft-col a:hover{color:var(--neon);padding-left:6px}
+.ft-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--line);font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .burger{display:flex}
+  .events-grid{grid-template-columns:1fr}
+  .lineup-grid{grid-template-columns:repeat(2,1fr)}
+  .kol{grid-template-columns:1fr;gap:40px}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .cell.span2{grid-column:span 2;grid-row:span 1}
+  .ft-top{grid-template-columns:1fr 1fr}
+  .ft-brand{grid-column:1 / -1}
+}
+@media(max-width:560px){
+  .sec-pad{padding:80px 0}
+  .ev{min-height:480px;padding:26px}
+  .ev .status{top:24px;left:24px}
+  .lineup-grid{grid-template-columns:1fr 1fr}
+  .news{padding:40px 24px}
+  .cd-inner{justify-content:center;text-align:center}
+  .cd-clock .unit{min-width:62px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#top" class="brand"><span class="o">O</span>Phase Ø</a>
+  <nav class="nav-links">
+    <a class="lnk" href="#events">Events</a>
+    <a class="lnk" href="#lineup">Lineup</a>
+    <a class="lnk" href="#kollektiv">Kollektiv</a>
+    <a class="lnk" href="#galerie">Galerie</a>
+    <a class="lnk" href="#kontakt">Kontakt</a>
+    <a class="btn btn-fill" href="https://www.ntry.at/duality" target="_blank" rel="noopener">Tickets</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#events">Events</a>
+  <a href="#lineup">Lineup</a>
+  <a href="#kollektiv">Kollektiv</a>
+  <a href="#galerie">Galerie</a>
+  <a href="#kontakt">Kontakt</a>
+  <a href="https://www.ntry.at/duality" target="_blank" rel="noopener">Tickets →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas class="hero-canvas" id="scene" aria-hidden="true"></canvas>
+  <div class="hero-grid"></div>
+  <div class="hero-scan" aria-hidden="true"></div>
+  <div class="hero-sys"><span class="rec"></span>REC · SYSTEM_Ø26 · 47.25°N 12.28°E</div>
+  <div class="hero-inner">
+    <p class="eyebrow">Techno · Hard Techno · Underground — Austria</p>
+    <h1 class="display">Phase <span class="b">Ø</span></h1>
+    <p class="tag">Two Worlds. <span class="a" style="color:var(--gold)">One Night.</span></p>
+    <p class="sub">Ein Kollektiv. Zwei Welten. Wir bringen Underground-Techno auf die Floors Österreichs — von der Pinzgauer Nacht bis in die Wiener Dunkelheit.</p>
+    <div class="hero-cta">
+      <a class="btn btn-neon" href="#events">Events ansehen</a>
+      <a class="btn btn-ghost" href="https://www.ntry.at/duality" target="_blank" rel="noopener">Tickets sichern</a>
+    </div>
+  </div>
+  <span class="scroll-cue">Scroll</span>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker">
+    <span>NEON ABYSS — 20.06.2026 <b>·</b> KANNE PINZGAU</span>
+    <span class="slash">//</span>
+    <span>DUALITY — 24.07.2026 <b>·</b> WIEN</span>
+    <span class="slash">//</span>
+    <span>NEON NEVER DIES</span>
+    <span class="slash">//</span>
+    <span>ONE FLOOR <b>·</b> NO LIMITS</span>
+    <span class="slash">//</span>
+  </div>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="countdown-band">
+  <div class="wrap cd-inner">
+    <div class="cd-label">
+      <p class="eyebrow">Nächstes Event</p>
+      <strong id="cdName">NEON ABYSS</strong>
+    </div>
+    <div class="cd-clock" id="clock">
+      <div class="unit"><div class="num" id="dd">00</div><div class="u">Tage</div></div>
+      <div class="unit"><div class="num" id="hh">00</div><div class="u">Std</div></div>
+      <div class="unit"><div class="num" id="mm">00</div><div class="u">Min</div></div>
+      <div class="unit"><div class="num" id="ss">00</div><div class="u">Sek</div></div>
+    </div>
+    <a class="btn btn-fill" href="https://www.ntry.at/duality" target="_blank" rel="noopener">Jetzt Tickets →</a>
+  </div>
+</div>
+
+<!-- EVENTS -->
+<section class="sec-pad" id="events">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">[ 01 — Upcoming ]</p>
+        <h2 class="display">Kommende<br>Events</h2>
+      </div>
+      <p class="idx mono">// Two worlds, one collective</p>
+    </div>
+
+    <div class="events-grid">
+      <!-- NEON ABYSS -->
+      <article class="ev neon reveal">
+        <div class="ev-bg"></div><div class="ev-grid-tex"></div>
+        <span class="status"><span class="dot"></span>Tickets live</span>
+        <div class="ev-inner">
+          <div class="meta"><span>20.06.2026</span><span>Kanne Pinzgau · Neukirchen a. V.</span></div>
+          <h3 class="display">Neon<br>Abyss</h3>
+          <p class="ev-tag">Neon Never Dies</p>
+          <p class="genres">One Floor // Techno // Hard Techno // Underground</p>
+          <div class="ev-cta">
+            <a class="btn btn-neon" href="https://www.ntry.at/duality" target="_blank" rel="noopener">Tickets</a>
+            <a class="btn btn-ghost" href="#lineup">Lineup</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- DUALITY -->
+      <article class="ev gold reveal">
+        <div class="ev-bg"></div><div class="ev-grid-tex"></div>
+        <span class="status"><span class="dot"></span>Presale offen</span>
+        <div class="ev-inner">
+          <div class="meta"><span>24.07.2026</span><span>Wien</span></div>
+          <h3 class="display">Dua<br>lity</h3>
+          <p class="ev-tag">Two Worlds. One Night.</p>
+          <p class="genres">Live u. a. mit KANNADISS · DRU · u. v. m.</p>
+          <div class="ev-cta">
+            <a class="btn btn-gold" href="https://www.ntry.at/duality" target="_blank" rel="noopener">Presale-Tickets</a>
+            <a class="btn btn-ghost" href="#kontakt">Infos</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- LINEUP -->
+<section class="lineup-wrap sec-pad" id="lineup">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">[ 02 — Neon Abyss Lineup ]</p>
+        <h2 class="display">Das<br>Lineup</h2>
+      </div>
+      <p class="idx mono">// 20.06.2026 · Kanne Pinzgau</p>
+    </div>
+    <div class="lineup-grid reveal">
+      <div class="artist head"><span class="no">★ Headliner</span><span class="nm">CDB</span><span class="role">Hard Techno</span></div>
+      <div class="artist"><span class="no">01</span><span class="nm">FIBS</span><span class="role">Techno</span></div>
+      <div class="artist"><span class="no">02</span><span class="nm">GBEAT</span><span class="role">Techno</span></div>
+      <div class="artist"><span class="no">03</span><span class="nm">Shadowsign</span><span class="role">Hard Techno</span></div>
+      <div class="artist"><span class="no">04</span><span class="nm">Bishøp</span><span class="role">Underground</span></div>
+      <div class="artist"><span class="no">05</span><span class="nm">Maukay</span><span class="role">Techno</span></div>
+      <div class="artist"><span class="no">06</span><span class="nm">Auralyx</span><span class="role">Hard Techno</span></div>
+      <div class="artist"><span class="no">+</span><span class="nm">Soon</span><span class="role">Mehr folgt</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- KOLLEKTIV -->
+<section class="sec-pad" id="kollektiv">
+  <div class="wrap kol">
+    <div class="reveal">
+      <p class="eyebrow">[ 03 — Das Kollektiv ]</p>
+      <h2 class="display">Phase Ø<br>Kollektiv</h2>
+      <p>PHASE Ø ist ein Techno-Kollektiv aus Österreich. Wir kuratieren regelmäßig Events zwischen den Bergen des Pinzgaus und den Kellern Wiens — kompromisslos laut, dunkel und ehrlich.</p>
+      <p>Tickets, Events und Aftermovies aus einer Hand. Wir bauen die Nächte, die man am nächsten Morgen nicht ganz erklären kann. Zwei Welten, ein Floor, eine Phase.</p>
+      <div class="stats">
+        <div class="st"><div class="v">2</div><div class="k">Events 2026</div></div>
+        <div class="st"><div class="v">7+</div><div class="k">Acts live</div></div>
+        <div class="st"><div class="v">Ø</div><div class="k">Limits</div></div>
+      </div>
+    </div>
+    <div class="kol-visual reveal" aria-hidden="true">
+      <canvas id="scene2"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="lineup-wrap sec-pad" id="galerie">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">[ 04 — Aftermovies & Visuals ]</p>
+        <h2 class="display">Galerie</h2>
+      </div>
+      <p class="idx mono">// Was auf dem Floor passiert</p>
+    </div>
+    <div class="gallery reveal">
+      <div class="cell span2 g1"><div class="ov"><span class="play"></span></div><span class="lab">Aftermovie — Neon Abyss</span></div>
+      <div class="cell g2"><span class="lab">Duality · Teaser</span></div>
+      <div class="cell g3"><span class="lab">Backstage</span></div>
+      <div class="cell g4"><div class="ov"><span class="play"></span></div><span class="lab">Live Set</span></div>
+      <div class="cell g5"><span class="lab">Crowd</span></div>
+      <div class="cell g3"><span class="lab">Visuals</span></div>
+      <div class="cell g2"><div class="ov"><span class="play"></span></div><span class="lab">Recap 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="sec-pad" id="kontakt">
+  <div class="wrap">
+    <div class="news reveal">
+      <div class="glow"></div>
+      <div class="news-inner">
+        <p class="eyebrow">[ 05 — Bleib im Loop ]</p>
+        <h2 class="display">Kein Drop<br>verpassen</h2>
+        <p>Presales, Lineups und neue Locations zuerst. Trag dich ein und sei vor allen anderen auf dem Floor.</p>
+        <form class="news-form" id="newsForm" novalidate>
+          <input type="email" id="email" placeholder="deine@email.at" aria-label="E-Mail-Adresse" required>
+          <button class="btn btn-neon" type="submit">Anmelden</button>
+        </form>
+        <p class="news-note" id="newsNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a href="#top" class="brand"><span class="o">O</span>Phase Ø</a>
+        <p>Techno-Kollektiv aus Österreich. Hosting regular events. Tickets, Events & Aftermovies.</p>
+      </div>
+      <div class="ft-col">
+        <h4>Navigation</h4>
+        <a href="#events">Events</a>
+        <a href="#lineup">Lineup</a>
+        <a href="#kollektiv">Kollektiv</a>
+        <a href="#galerie">Galerie</a>
+      </div>
+      <div class="ft-col">
+        <h4>Connect</h4>
+        <a href="https://instagram.com/phase_oofficial" target="_blank" rel="noopener">Instagram @phase_oofficial</a>
+        <a href="https://www.ntry.at/duality" target="_blank" rel="noopener">Tickets — ntry.at/duality</a>
+        <a href="#kontakt">Newsletter</a>
+        <a href="https://instagram.com/phase_oofficial" target="_blank" rel="noopener">Booking-Anfrage</a>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© <span id="year"></span> Phase Ø Kollektiv</span>
+      <span>Neon never dies · Made in Austria</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // nav scrolled state
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 30); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // mobile menu
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('mobileMenu');
+  function closeMenu(){ menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  Array.prototype.forEach.call(menu.querySelectorAll('a'), function(a){ a.addEventListener('click', closeMenu); });
+
+  // duplicate ticker for seamless loop
+  var ticker = document.getElementById('ticker');
+  if(ticker){ ticker.innerHTML += ticker.innerHTML; }
+
+  // reveal on scroll
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // countdown — next event = soonest upcoming of the two
+  var events = [
+    { name:'NEON ABYSS', date:new Date('2026-06-20T22:00:00+02:00') },
+    { name:'DUALITY',    date:new Date('2026-07-24T22:00:00+02:00') }
+  ];
+  var nameEl = document.getElementById('cdName');
+  var dd=document.getElementById('dd'), hh=document.getElementById('hh'), mm=document.getElementById('mm'), ss=document.getElementById('ss');
+  function pad(n){ return (n<10?'0':'')+n; }
+  function tick(){
+    var now = new Date();
+    var next = events.filter(function(e){ return e.date > now; }).sort(function(a,b){ return a.date-b.date; })[0];
+    if(!next){ nameEl.textContent='Bald wieder'; dd.textContent=hh.textContent=mm.textContent=ss.textContent='00'; return; }
+    nameEl.textContent = next.name;
+    var diff = Math.floor((next.date - now)/1000);
+    dd.textContent = pad(Math.floor(diff/86400));
+    hh.textContent = pad(Math.floor(diff%86400/3600));
+    mm.textContent = pad(Math.floor(diff%3600/60));
+    ss.textContent = pad(diff%60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  // newsletter (front-end demo only)
+  var form = document.getElementById('newsForm');
+  var note = document.getElementById('newsNote');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = document.getElementById('email').value.trim();
+    var ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val);
+    if(!ok){ note.style.color='var(--neon)'; note.textContent='> Bitte gib eine gültige E-Mail-Adresse ein.'; return; }
+    note.style.color='var(--cyan)';
+    note.textContent='> Du bist drin. Willkommen in Phase Ø.';
+    form.reset();
+  });
+})();
+</script>
+
+<script>
+/* ============ 3D SCENES (Three.js r128) ============ */
+(function(){
+  "use strict";
+  if (typeof THREE === 'undefined') { document.body.classList.add('no-3d'); return; }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // soft round particle sprite (shared)
+  function sprite(){
+    var c=document.createElement('canvas'); c.width=c.height=64;
+    var x=c.getContext('2d'); var g=x.createRadialGradient(32,32,0,32,32,32);
+    g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(1,'rgba(255,255,255,0)');
+    x.fillStyle=g; x.fillRect(0,0,64,64);
+    return new THREE.CanvasTexture(c);
+  }
+  var dot = sprite();
+
+  /* ---- HERO: the Ø as a rendered metal torus, lit by two worlds ---- */
+  (function hero(){
+    var canvas=document.getElementById('scene'); if(!canvas) return;
+    var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
+    renderer.setClearColor(0x000000,0);
+    var scene=new THREE.Scene();
+    var camera=new THREE.PerspectiveCamera(45,1,0.1,100);
+    camera.position.set(0,0,9);
+
+    var group=new THREE.Group(); scene.add(group);
+
+    var torus=new THREE.Mesh(
+      new THREE.TorusGeometry(2.1,0.4,48,160),
+      new THREE.MeshStandardMaterial({color:0x0e0e14,metalness:0.95,roughness:0.28})
+    );
+    group.add(torus);
+
+    var bar=new THREE.Mesh(
+      new THREE.CylinderGeometry(0.15,0.15,5.7,32),
+      new THREE.MeshStandardMaterial({color:0x14141c,metalness:0.9,roughness:0.32})
+    );
+    bar.rotation.z=Math.PI/4; group.add(bar);
+
+    // two worlds: gold + neon, plus a cold rim
+    var gold=new THREE.PointLight(0xe6b34a,1.6,50); gold.position.set(-7,3,6);
+    var neon=new THREE.PointLight(0xff2e7e,1.9,50); neon.position.set(7,-3,6);
+    var cyan=new THREE.PointLight(0x29e3e3,0.6,50); cyan.position.set(0,5,-6);
+    scene.add(gold,neon,cyan,new THREE.AmbientLight(0x1a1a22,0.7));
+
+    // drifting particle field
+    var n=window.innerWidth<700?320:780;
+    var geo=new THREE.BufferGeometry(); var pos=new Float32Array(n*3);
+    for(var i=0;i<n;i++){pos[i*3]=(Math.random()-0.5)*24;pos[i*3+1]=(Math.random()-0.5)*15;pos[i*3+2]=(Math.random()-0.5)*15;}
+    geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    var pts=new THREE.Points(geo,new THREE.PointsMaterial({size:0.06,map:dot,transparent:true,opacity:0.65,blending:THREE.AdditiveBlending,depthWrite:false}));
+    scene.add(pts);
+
+    function size(){
+      var w=canvas.clientWidth||window.innerWidth, h=canvas.clientHeight||window.innerHeight;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+      renderer.setSize(w,h,false);
+      camera.aspect=w/h; camera.position.z=w<640?13:9; camera.updateProjectionMatrix();
+    }
+    var mx=0,my=0,tx=0,ty=0;
+    window.addEventListener('pointermove',function(e){mx=e.clientX/window.innerWidth-0.5;my=e.clientY/window.innerHeight-0.5;},{passive:true});
+    var run=true;
+    document.addEventListener('visibilitychange',function(){run=!document.hidden;});
+
+    function frame(){
+      if(run){
+        tx+=(mx-tx)*0.05; ty+=(my-ty)*0.05;
+        group.rotation.y+=0.0032; group.rotation.x=ty*0.5; group.rotation.z=tx*0.25;
+        pts.rotation.y-=0.0008;
+        renderer.render(scene,camera);
+      }
+      requestAnimationFrame(frame);
+    }
+    size(); window.addEventListener('resize',size);
+    if(reduce){renderer.render(scene,camera);} else {frame();}
+  })();
+
+  /* ---- KOLLEKTIV: wireframe torus-knot, only animates when on screen ---- */
+  (function kol(){
+    var canvas=document.getElementById('scene2'); if(!canvas) return;
+    var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
+    renderer.setClearColor(0x000000,0);
+    var scene=new THREE.Scene();
+    var camera=new THREE.PerspectiveCamera(50,1,0.1,100); camera.position.set(0,0,6);
+
+    var knot=new THREE.Mesh(
+      new THREE.TorusKnotGeometry(1.5,0.45,140,18),
+      new THREE.MeshBasicMaterial({color:0xff2e7e,wireframe:true,transparent:true,opacity:0.55})
+    );
+    var knot2=new THREE.Mesh(
+      new THREE.TorusKnotGeometry(1.5,0.45,140,18),
+      new THREE.MeshBasicMaterial({color:0xe6b34a,wireframe:true,transparent:true,opacity:0.28})
+    );
+    knot2.scale.setScalar(1.06);
+    scene.add(knot,knot2);
+
+    function size(){
+      var w=canvas.clientWidth||1, h=canvas.clientHeight||1;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+      renderer.setSize(w,h,false);
+      camera.aspect=w/h; camera.updateProjectionMatrix();
+    }
+    var visible=false;
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;});},{threshold:.05}).observe(canvas);
+    } else { visible=true; }
+    function frame(){
+      if(visible){
+        knot.rotation.x+=0.004; knot.rotation.y+=0.006;
+        knot2.rotation.x-=0.003; knot2.rotation.y-=0.004;
+        renderer.render(scene,camera);
+      }
+      requestAnimationFrame(frame);
+    }
+    size(); window.addEventListener('resize',size);
+    if(reduce){visible=true;renderer.render(scene,camera);} else {frame();}
+  })();
+})();
+</script>
+</body>
+</html>
